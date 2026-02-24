@@ -1,0 +1,8 @@
+const rows = document.querySelectorAll('[class*="postback"], [class*="event-row"], [class*="mapping"]');
+
+const allText = [...document.querySelectorAll('div, span')]
+  .map(el => el.textContent.trim())
+  .filter(t => t.match(/^[a-z][a-z0-9_]+$/) && t.includes('_'))
+  .filter((v, i, arr) => arr.indexOf(v) === i); // 중복 제거
+
+console.log(allText.map(e => `${e} (${e})`).join('\n'));
